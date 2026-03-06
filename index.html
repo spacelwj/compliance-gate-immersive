@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>결재 게이트</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">COMPLIANCE BORDER DESK</div>
+          <h1>결재 게이트</h1>
+          <p class="subtitle">요청서, 인터뷰, 첨부자료를 보고 승인 / 보류 / 반려를 판단하세요.</p>
+        </div>
+        <div class="topbar-stats">
+          <div class="stat-box"><span>점수</span><strong id="score">0</strong></div>
+          <div class="stat-box"><span>연속 정답</span><strong id="streak">0</strong></div>
+          <div class="stat-box alert"><span>남은 시간</span><strong id="timer">15</strong></div>
+        </div>
+      </header>
+
+      <main id="screen-start" class="screen active">
+        <section class="panel hero-panel">
+          <div class="stamp">교육용 프로토타입</div>
+          <h2>서류 심사 게임형 컴플라이언스 교육</h2>
+          <p>
+            임직원 또는 협력사 직원이 올린 요청을 심사하는 역할입니다.
+            하도급법, 공정거래, 영업비밀 보호 관점에서 위험 신호를 찾아보세요.
+          </p>
+          <div class="hero-grid">
+            <div class="mini-card">
+              <strong>하도급법</strong>
+              <span>원가자료 요구, 기술자료 요청, 서면 교부</span>
+            </div>
+            <div class="mini-card">
+              <strong>공정거래</strong>
+              <span>경쟁사 정보, 가격 논의, 업계 모임</span>
+            </div>
+            <div class="mini-card">
+              <strong>영업비밀</strong>
+              <span>자료 반출, 외부 발표, 접근 통제</span>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button id="start-btn" class="btn btn-primary">심사 시작</button>
+          </div>
+        </section>
+      </main>
+
+      <main id="screen-game" class="screen">
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span id="case-counter">CASE 1 / 5</span>
+            <span id="risk-badge" class="risk risk-mid">주의</span>
+          </div>
+          <div class="progress-bar"><div id="progress-fill"></div></div>
+        </div>
+
+        <section class="desk-grid">
+          <article class="panel character-panel">
+            <div class="panel-title-row">
+              <span class="panel-title">신청인</span>
+              <span id="category-chip" class="chip">공정거래</span>
+            </div>
+            <div class="portrait-card">
+              <div id="portrait" class="portrait risk-mid employee">
+                <div class="portrait-badge" id="role-badge">EMPLOYEE</div>
+                <div class="avatar">
+                  <div class="hair"></div>
+                  <div class="head"></div>
+                  <div class="glasses left"></div>
+                  <div class="glasses bridge"></div>
+                  <div class="glasses right"></div>
+                  <div class="eye left"></div>
+                  <div class="eye right"></div>
+                  <div class="mouth"></div>
+                  <div class="body"></div>
+                  <div class="shirt"></div>
+                  <div class="tie"></div>
+                  <div class="arm left"></div>
+                  <div class="arm right"></div>
+                </div>
+              </div>
+              <div class="character-meta">
+                <strong id="character-name">영업팀 김선임</strong>
+                <span id="character-role">사내 임직원</span>
+              </div>
+            </div>
+            <div class="interview-box">
+              <div class="panel-subtitle">인터뷰</div>
+              <p id="interview-text">직접 받은 건 아니고 협력사가 먼저 준 자료입니다.</p>
+            </div>
+          </article>
+
+          <article class="panel case-panel">
+            <div class="document-top">
+              <div>
+                <div class="eyebrow dark">CASE FILE</div>
+                <h2 id="case-title">경쟁사 가격 정보 공유 제안</h2>
+              </div>
+              <div id="case-file-no" class="file-no">A-001</div>
+            </div>
+
+            <div class="document-box">
+              <div class="panel-subtitle">요청 내용</div>
+              <p id="request-text"></p>
+            </div>
+
+            <div class="document-box">
+              <div class="panel-subtitle">첨부 자료</div>
+              <div id="docs-list" class="docs-list"></div>
+            </div>
+
+            <div class="decision-wrap">
+              <button data-choice="approve" class="btn btn-approve">승인</button>
+              <button data-choice="review" class="btn btn-review">보류 / 추가확인</button>
+              <button data-choice="reject" class="btn btn-reject">반려</button>
+            </div>
+          </article>
+
+          <aside class="panel side-panel">
+            <div class="panel-subtitle">판단 팁</div>
+            <ul class="tips">
+              <li>경쟁사 가격·물량·거래조건 정보는 공정거래상 고위험 신호입니다.</li>
+              <li>원가자료·기술자료 요청은 목적과 범위가 과도하지 않은지 보세요.</li>
+              <li>업무자료를 개인 메일, USB, 클라우드로 옮기는 행위는 매우 위험합니다.</li>
+            </ul>
+            <div class="warning-stamp">CHECK CAREFULLY</div>
+          </aside>
+        </section>
+      </main>
+
+      <main id="screen-result" class="screen">
+        <section class="panel result-panel">
+          <div id="result-banner" class="result-banner ok">판정 적중</div>
+          <h2 id="result-answer">정답: 반려</h2>
+          <div class="result-grid">
+            <div class="result-box">
+              <div class="panel-subtitle">내 선택</div>
+              <strong id="result-picked">보류 / 추가확인</strong>
+            </div>
+            <div class="result-box">
+              <div class="panel-subtitle">판단 근거</div>
+              <p id="result-reason"></p>
+            </div>
+            <div class="result-box">
+              <div class="panel-subtitle">힌트</div>
+              <p id="result-hint"></p>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button id="next-btn" class="btn btn-primary">다음 사건으로</button>
+          </div>
+        </section>
+      </main>
+
+      <main id="screen-finish" class="screen">
+        <section class="panel finish-panel">
+          <div class="stamp red">심사 종료</div>
+          <h2>최종 결과</h2>
+          <div class="finish-stats">
+            <div class="mini-card"><strong id="final-score">0</strong><span>최종 점수</span></div>
+            <div class="mini-card"><strong id="final-correct">0 / 5</strong><span>정답 수</span></div>
+            <div class="mini-card"><strong id="final-accuracy">0%</strong><span>정확도</span></div>
+          </div>
+          <div class="summary-list-wrap">
+            <div class="panel-subtitle">판정 기록</div>
+            <div id="summary-list" class="summary-list"></div>
+          </div>
+          <div class="hero-actions">
+            <button id="restart-btn" class="btn btn-primary">다시 심사</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="cases.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
